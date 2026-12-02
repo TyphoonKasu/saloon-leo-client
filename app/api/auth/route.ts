@@ -4,6 +4,7 @@ import prisma from "@/lib/prisma";
 import { compare } from "bcryptjs";
 import { NextRequest, NextResponse } from "next/server";
 import * as jose from "jose";
+import { UserJWTInfo } from "@/dto/userJWTInfo";
 
 export async function POST(req: NextRequest) {
 
@@ -66,7 +67,7 @@ export async function POST(req: NextRequest) {
             )
         }
 
-        const userInfomation = {
+        const userInfomation : UserJWTInfo = {
             id : user.id,
             email : user.email,
             firstName : user.firstName,
@@ -85,6 +86,7 @@ export async function POST(req: NextRequest) {
         const response = NextResponse.json(
             {
                 message : "You logged in successfully",
+                user : userInfomation,
             },
             {
                 status : 200
