@@ -72,15 +72,25 @@ model Media {
   storageService StorageService
   createdAt DateTime @default(now())
   createdByUserId String?
-  createdByUser User? @relation(fields: [createdByUserId], references: [id])
   productId String?
-  product Product? @relation(fields: [productId], references: [id])
+  createdByUser User? @relation(fields: [createdByUserId], references: [id])
+  productRecords ProductMediaRecord[]
 }
 
 enum ProductStatus {
   ACTIVE
   INACTIVE
   DELETED
+}
+
+model ProductMediaRecord {
+  id String @id @default(uuid())
+  productId String
+  mediaId String
+  index Int
+
+  product Product @relation(fields: [productId], references: [id])
+  media Media @relation(fields: [mediaId], references: [id])
 }
 
 model Product {
@@ -97,6 +107,6 @@ model Product {
   brand String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  media Media[]
+  mediaRecords ProductMediaRecord[]
 }
 
